@@ -1,0 +1,108 @@
+/* =========================================================
+   ESTILOS GENERALES
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* =========================================================
+   FONDO DEL LOGIN
+   ========================================================= */
+.contenedor-login {
+  min-height: 100vh;
+  background-image: linear-gradient(rgba(255, 245, 247, 0.5), rgba(255, 248, 240, 0.5)), url("../img/login1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* =========================================================
+   CAJA DEL LOGIN
+   ========================================================= */
+.caja-login {
+  width: 100%;
+  max-width: 380px;
+  background-color: rgba(255, 250, 245, 0.95);
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.caja-login h1 {
+  text-align: center;
+  color: #d87b95;
+  margin-bottom: 10px;
+}
+
+.caja-login p {
+  text-align: center;
+  color: #6d5c5c;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   FORMULARIO
+   ========================================================= */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  margin-bottom: 6px;
+  color: #6d5c5c;
+  font-weight: bold;
+}
+
+form input {
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 2px solid #f3d6dc;
+  border-radius: 10px;
+  outline: none;
+  font-size: 1rem;
+}
+
+form input:focus {
+  border-color: #e9c46a;
+}
+
+/* =========================================================
+   BOTÓN
+   ========================================================= */
+button {
+  background-color: #e89ab0;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #d87b95;
+}
+
+/* =========================================================
+   MENSAJE
+   ========================================================= */
+#mensaje {
+  margin-top: 15px;
+  text-align: center;
+  font-weight: bold;
+  min-height: 20px;
+}

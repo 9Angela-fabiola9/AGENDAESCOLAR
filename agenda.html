@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda escolar organizadora </title>
+    <link rel="stylesheet" href="CSS/estilos.css">
+</head>
+
+<body>
+    <!-- ==========================================
+       ENCABEZADO DEL SISTEMA
+       ========================================== -->
+  <header class="encabezado">
+    <div class="encabezado-contenido">
+      <h1>Agenda Escolar Organizadora</h1>
+      <p>Cada tarea completada es un paso más hacia el éxito</p>
+    </div>
+    <!-- Contador de registros (lo actualiza JavaScript) -->
+    <div class="badge-contador">
+      <span id="fechaActual"></span>
+      <small>hoy</small>
+    </div>
+  </header>
+
+  <main class="contenido-principal">
+
+    <!-- ==========================================
+         COLUMNA IZQUIERDA: FORMULARIO DE REGISTRO
+         ========================================== -->
+    <aside class="panel-formulario">
+
+      <h2 class="panel-titulo">Agregar tarea </h2>
+
+      <!-- El formulario llama a JavaScript cuando se envía -->
+      <form id="formTarea">
+
+        <!-- NOMBRE DE LA TAREA -->
+        <div class="campo-grupo">
+          <label for="inputTarea">Nombre de la tarea:</label>
+          <input
+            type="text"
+            id="inputTarea"
+            placeholder="Ej: Investigación de JavaScript"
+            maxlength="60"
+            autocomplete="off"
+          >
+          <!-- Mensaje de error (oculto por defecto, JS lo muestra) -->
+          <span class="msg-error" id="errorTarea"></span>
+        </div>
+
+        <!--DESCRIPCIÓN-->
+        <div class="campo-grupo">
+          <label for="inputDescripcion">Descripción:</label>
+          <textarea
+          id= "inputDescripcion"
+          placeholder="Describe los detalles de la tarea"
+          rows="3"
+          ></textarea>
+          <span class="msg-error" id="errorDescripcion"></span>
+        </div>
+
+         <!-- MATERIA -->
+        <div class="campo-grupo">
+          <label for="inputMateria">Materia:</label>
+          <input
+            type="text"
+            id="inputMateria"
+            placeholder="Ej: Matematicas"
+            maxlength="40"
+            autocomplete="off"
+          >
+          <!-- Mensaje de error (oculto por defecto, JS lo muestra) -->
+          <span class="msg-error" id="errorMateria"></span>
+        </div>
+
+        <!-- CATEGORIA -->
+        <div class="campo-grupo">
+          <label for="selectCategoria">Categoria:</label>
+          <select id="selectCategoria">
+            <option value="">-- Seleccionar --</option>
+            <option value="Tarea">Tarea</option>
+            <option value="Exposición">Exposición</option>
+            <option value="Proyecto">Proyecto</option>
+            <option value="Examen">Examen</option>
+          </select>
+          <span class="msg-error" id="errorCategoria"></span>
+        </div>
+
+
+         <!-- FECHA DE ENTREGA -->
+        <div class="campo-grupo">
+          <label for="inputFecha">Fecha de entrega:</label>
+          <input
+            type="date"
+            id="inputFecha"
+          >
+          <!-- Mensaje de error (oculto por defecto, JS lo muestra) -->
+          <span class="msg-error" id="errorFecha"></span>
+        </div>
+
+         <!-- HORA DE ENTREGA -->
+        <div class="campo-grupo">
+          <label for="inputHora">Hora de entrega:</label>
+          <input
+            type="time"
+            id="inputHora"
+          >
+          <!-- Mensaje de error (oculto por defecto, JS lo muestra) -->
+          <span class="msg-error" id="errorHora"></span>
+        </div>
+
+
+        <!-- PRIORIDAD -->
+        <div class="campo-grupo">
+          <label for="selectPrioridad">Prioridad:</label>
+          <select id="selectPrioridad">
+            <option value="">-- Seleccionar --</option>
+            <option value="Alta">Alta</option>
+            <option value="Media">Media</option>
+            <option value="Baja">Baja</option>
+          </select>
+          <span class="msg-error" id="errorPrioridad"></span>
+        </div>
+
+      
+
+        <!-- BOTONES -->
+        <div class="grupo-botones">
+          <button type="submit"  class="btn btn-primario">Registrar</button>
+          <button type="button" class="btn btn-secundario" id="btnLimpiar">Limpiar</button>
+        </div>
+
+      </form>
+
+    </aside>
+
+    <!-- ==========================================
+         COLUMNA DERECHA: ESTADISTICAS + TABLA
+         ========================================== -->
+    <section class="panel-datos">
+
+      <!-- TARJETAS DE ESTADISTICAS -->
+      <!-- Los valores (0) los actualiza JavaScript -->
+      <div class="tarjetas-stats">
+
+        <div class="stat-card stat-total">
+          <span class="stat-valor" id="statTotal">0</span>
+          <span class="stat-etiqueta">Total Tareas</span>
+        </div>
+
+        <div class="stat-card stat-pendientes">
+          <span class="stat-valor" id="statPendientes">0</span>
+          <span class="stat-etiqueta">Pendientes </span>
+        </div>
+
+        <div class="stat-card stat-completadas">
+          <span class="stat-valor" id="statCompletadas">0</span>
+          <span class="stat-etiqueta">Completadas</span>
+        </div>
+
+        <div class="stat-card stat-alta-prioridad">
+          <span class="stat-valor" id="statAltaPrioridad">0</span>
+          <span class="stat-etiqueta">Alta prioridad</span>
+        </div>
+
+      </div>
+
+      <!-- BARRA DE PROGRESO -->
+      <div class="barra-progreso-contenedor">
+        <span id="textoProgreso">0% tareas Completadas</span>
+        <div class="barra-fondo">
+          <!-- El ancho de esta barra lo cambia JavaScript con style.width -->
+          <div class="barra-relleno" id="barraProgreso" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- FILTROS -->
+      <div class="filtros">
+        <span class="filtros-etiqueta">Mostrar:</span>
+        <!-- data-filtro: valor que lee JavaScript para filtrar -->
+        <button class="btn-filtro activo" data-filtro="todos">Todas</button>
+        <button class="btn-filtro"        data-filtro="pendientes">Pendientes</button>
+        <button class="btn-filtro"        data-filtro="completadas">Completadas</button>
+        <button class="btn-filtro"        data-filtro="altaPrioridad">Alta prioridad</button>
+      </div>
+
+      <!-- TABLA DE TAREAS -->
+      <div class="tabla-contenedor">
+        <table class="tabla-tareas">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tareas</th>
+              <th>Descripción</th>
+              <th>Materia</th>
+              <th>Categoria</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Prioridad</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <!-- El tbody lo llena JavaScript dinámicamente -->
+          <tbody id="cuerpoTabla">
+            <!-- VACIO: JavaScript agregará las filas aquí -->
+          </tbody>
+        </table>
+        <!-- Mensaje cuando no hay datos -->
+        <p class="tabla-vacia" id="mensajeVacio">
+          No hay tareas registradas. Usa el formulario para agregar la primera tarea.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+    <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- JAVASCRIPT -->
+    <script src="js/main.js"> </script>
+</body>
+
+</html>
